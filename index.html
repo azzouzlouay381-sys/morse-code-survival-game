@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Signal Lost</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="game">
+  <div class="topbar">
+    <div class="title">SIGNAL<span class="blink">_</span>LOST</div>
+    <div class="stats">
+      <div><span class="label">DISTANCE RESCUED:</span> <span class="val" id="score">0</span> km</div>
+      <div class="lives" id="lives"></div>
+    </div>
+  </div>
+
+  <div class="levelbar">
+    <span class="lvl" id="level">LEVEL 1 / 10</span>
+    <div class="timer-wrap"><div class="timer-fill" id="timerFill"></div></div>
+    <span class="timer-num" id="timerNum">10.0</span>
+  </div>
+
+  <div class="signal-display" id="signalDisplay">
+    <div class="waves">
+      <div class="wave-ring"></div>
+      <div class="wave-ring"></div>
+      <div class="wave-ring"></div>
+    </div>
+    <div class="lamp" id="lamp"></div>
+    <div class="signal-status" id="signalStatus">INCOMING TRANSMISSION...</div>
+    <div class="signal-morse" id="signalMorse"></div>
+    <button class="replay-btn" id="replayBtn">▶ REPLAY SIGNAL</button>
+  </div>
+
+  <div class="input-area">
+    <div class="your-input" id="yourInput"><span class="ph">TAP YOUR REPLY BELOW</span></div>
+    <div class="pad">
+      <button class="key dot" data-sym=".">·</button>
+      <button class="key dash" data-sym="-">−</button>
+      <button class="key gap" id="gapBtn">SPACE</button>
+      <button class="key del" id="delBtn">⌫ DEL</button>
+      <button class="key send" id="sendBtn">SEND</button>
+    </div>
+    <div class="feedback" id="feedback"></div>
+  </div>
+
+  <div class="chart">
+    <h3>// MORSE REFERENCE CHART</h3>
+    <div class="chart-grid" id="chartGrid"></div>
+  </div>
+</div>
+
+<!-- START OVERLAY -->
+<div class="overlay" id="startScreen">
+  <h1>SIGNAL LOST</h1>
+  <p>You're stranded. Across the static, other survivors are sending Morse code distress calls.
+     <br><br>Watch the flashing lamp (and listen for the beeps). Decode each signal, then tap it back
+     using <span style="color:var(--amber)">·</span> and <span style="color:var(--amber)">−</span>.
+     Hit <span style="color:var(--amber)">SEND</span> before the timer dies.
+     <br><br>3 lives. 10 levels. Multi-letter words use <span style="color:var(--amber)">SPACE</span> between letters. Good luck.</p>
+  <button id="startBtn">▶ ANSWER THE CALL</button>
+  <div class="hint">Sound on recommended 🔊</div>
+</div>
+
+<!-- GAME OVER OVERLAY -->
+<div class="overlay hidden" id="endScreen">
+  <h1 id="endTitle">RESCUED</h1>
+  <p id="endMsg"></p>
+  <div class="big-score" id="endScore"></div>
+  <button id="retryBtn">↻ RETRY</button>
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>
